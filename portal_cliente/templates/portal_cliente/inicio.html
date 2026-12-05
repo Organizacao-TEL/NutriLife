@@ -1,0 +1,25 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>NutriLife | Área do Cliente</title>
+</head>
+<body>
+
+    <h1>Bem-vindo(a), {{ cliente.nome }}!</h1>
+
+    <p>Esta é sua área pessoal no NutriLife.</p>
+
+    <h2>Seus dados</h2>
+
+    <p><strong>Nome:</strong> {{ cliente.nome }}</p>
+    <p><strong>Idade:</strong> {{ cliente.idade }} anos</p>
+    <p><strong>Peso:</strong> {{ cliente.peso }} kg</p>
+    <p><strong>Altura:</strong> {{ cliente.altura }} m</p>
+
+    <a href="{% url 'logout' %}">Sair</a>
+
+</body>
+</html>
+```
