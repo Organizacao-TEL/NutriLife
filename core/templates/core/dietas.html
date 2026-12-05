@@ -1,52 +1,106 @@
 {% extends 'core/base.html' %}
 
+{% block titulo %}Dietas | NutriLife{% endblock %}
+
 {% block conteudo %}
 
-<h2>Dietas</h2>
+<div class="pagina-container">
 
-<p>Cadastre e consulte as dietas dos clientes.</p>
+    <div class="pagina-topo">
+        <div>
+            <span class="pagina-subtitulo">PLANOS ALIMENTARES</span>
+            <h2>Dietas</h2>
+            <p>Cadastre, consulte e acompanhe os planos alimentares dos seus clientes.</p>
+        </div>
 
-<br>
+        <a href="{% url 'cadastrar_dieta' %}" class="botao-principal">
+            + Cadastrar dieta
+        </a>
+    </div>
 
-<a href="{% url 'cadastrar_dieta' %}">
-    <button type="button">Cadastrar Dieta</button>
-</a>
+    <div class="conteudo-card">
 
-<br><br>
+        <div class="card-cabecalho">
+            <div>
+                <h3>Dietas cadastradas</h3>
+                <p>Planos alimentares registrados no sistema</p>
+            </div>
 
-<h3>Dietas cadastradas</h3>
+            <span class="contador-registros">
+                {{ dietas|length }} dieta(s)
+            </span>
+        </div>
 
-{% if dietas %}
+        {% if dietas %}
 
-<table border="1" cellpadding="10">
-    <tr>
-        <th>Cliente</th>
-        <th>Nome da Dieta</th>
-        <th>Descrição</th>
-        <th>Data de Cadastro</th>
-        <th>Ações</th>
-    </tr>
+        <div class="tabela-container">
+            <table class="tabela-padrao">
 
-    {% for dieta in dietas %}
-    <tr>
-        <td>{{ dieta.cliente.nome }}</td>
-        <td>{{ dieta.nome }}</td>
-        <td>{{ dieta.descricao }}</td>
-        <td>{{ dieta.data_cadastro }}</td>
-        <td>
-            <a href="{% url 'editar_dieta' dieta.id %}">Editar</a>
-            |
-            <a href="{% url 'excluir_dieta' dieta.id %}">Excluir</a>
-        </td>
-    </tr>
-    {% endfor %}
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Nome da dieta</th>
+                        <th>Descrição</th>
+                        <th>Data de cadastro</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
 
-</table>
+                <tbody>
+                    {% for dieta in dietas %}
+                    <tr>
+                        <td class="nome-cliente">
+                            {{ dieta.cliente.nome }}
+                        </td>
 
-{% else %}
+                        <td>
+                            <strong>{{ dieta.nome }}</strong>
+                        </td>
 
-<p>Nenhuma dieta cadastrada ainda.</p>
+                        <td class="observacoes">
+                            {{ dieta.descricao|default:"—" }}
+                        </td>
 
-{% endif %}
+                        <td>
+                            {{ dieta.data_cadastro|date:"d/m/Y" }}
+                        </td>
+
+                        <td>
+                            <div class="acoes-tabela">
+                                <a href="{% url 'editar_dieta' dieta.id %}"
+                                   class="acao-editar">
+                                    Editar
+                                </a>
+
+                                <a href="{% url 'excluir_dieta' dieta.id %}"
+                                   class="acao-excluir">
+                                    Excluir
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="estado-vazio">
+            <div class="estado-vazio-icone">🥗</div>
+            <h3>Nenhuma dieta cadastrada</h3>
+            <p>Cadastre um plano alimentar para começar a acompanhar seus clientes.</p>
+
+            <a href="{% url 'cadastrar_dieta' %}" class="botao-principal">
+                Cadastrar primeira dieta
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
 
 {% endblock %}

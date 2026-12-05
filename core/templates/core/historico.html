@@ -1,98 +1,233 @@
+
 {% extends 'core/base.html' %}
+
+{% block titulo %}
+    Histórico do Cliente | NutriLife
+{% endblock %}
 
 {% block conteudo %}
 
-<h2>Histórico do Cliente</h2>
+<div class="pagina-container">
 
-<h3>{{ cliente.nome }}</h3>
+    <div class="pagina-topo">
+        <div>
+            <span class="pagina-subtitulo">GESTÃO DE PACIENTES</span>
+            <h2>Histórico do Cliente</h2>
+            <p>Consulte todas as informações e o acompanhamento do cliente.</p>
+        </div>
 
-<p><strong>Idade:</strong> {{ cliente.idade }} anos</p>
-<p><strong>Peso atual:</strong> {{ cliente.peso }} kg</p>
-<p><strong>Altura:</strong> {{ cliente.altura }} m</p>
-<p><strong>Contato:</strong> {{ cliente.contato }}</p>
+        <a href="{% url 'clientes' %}" class="botao-cancelar">
+            ← Voltar para clientes
+        </a>
+    </div>
 
-<hr>
+    <!-- DADOS DO CLIENTE -->
+    <div class="historico-perfil">
 
-<h3>Avaliações Físicas</h3>
+        <div class="historico-avatar">👤</div>
 
-{% if avaliacoes %}
-<table border="1" cellpadding="10">
-    <tr>
-        <th>Data</th>
-        <th>Peso</th>
-        <th>Altura</th>
-        <th>Cintura</th>
-        <th>Quadril</th>
-        <th>Observações</th>
-    </tr>
+        <div class="historico-identificacao">
+            <span>PERFIL DO CLIENTE</span>
+            <h3>{{ cliente.nome }}</h3>
+            <p>{{ cliente.contato }}</p>
+        </div>
 
-    {% for avaliacao in avaliacoes %}
-    <tr>
-        <td>{{ avaliacao.data }}</td>
-        <td>{{ avaliacao.peso }} kg</td>
-        <td>{{ avaliacao.altura }} m</td>
-        <td>{{ avaliacao.cintura }}</td>
-        <td>{{ avaliacao.quadril }}</td>
-        <td>{{ avaliacao.observacoes }}</td>
-    </tr>
-    {% endfor %}
-</table>
-{% else %}
-<p>Nenhuma avaliação física cadastrada.</p>
-{% endif %}
+        <div class="historico-dados">
 
-<hr>
+            <div class="historico-dado">
+                <span>IDADE</span>
+                <strong>{{ cliente.idade }} anos</strong>
+            </div>
 
-<h3>Dietas</h3>
+            <div class="historico-dado">
+                <span>PESO ATUAL</span>
+                <strong>{{ cliente.peso }} kg</strong>
+            </div>
 
-{% if dietas %}
-<table border="1" cellpadding="10">
-    <tr>
-        <th>Nome</th>
-        <th>Descrição</th>
-        <th>Data de cadastro</th>
-    </tr>
+            <div class="historico-dado">
+                <span>ALTURA</span>
+                <strong>{{ cliente.altura }} m</strong>
+            </div>
 
-    {% for dieta in dietas %}
-    <tr>
-        <td>{{ dieta.nome }}</td>
-        <td>{{ dieta.descricao }}</td>
-        <td>{{ dieta.data_cadastro }}</td>
-    </tr>
-    {% endfor %}
-</table>
-{% else %}
-<p>Nenhuma dieta cadastrada.</p>
-{% endif %}
+        </div>
 
-<hr>
+    </div>
 
-<h3>Retornos e Consultas</h3>
+    <!-- AVALIAÇÕES FÍSICAS -->
+    <div class="conteudo-card historico-secao">
 
-{% if retornos %}
-<table border="1" cellpadding="10">
-    <tr>
-        <th>Data</th>
-        <th>Evolução</th>
-        <th>Ajustes</th>
-        <th>Observações</th>
-    </tr>
+        <div class="historico-titulo-secao">
+            <div class="historico-icone">📊</div>
 
-    {% for retorno in retornos %}
-    <tr>
-        <td>{{ retorno.data }}</td>
-        <td>{{ retorno.evolucao }}</td>
-        <td>{{ retorno.ajustes }}</td>
-        <td>{{ retorno.observacoes }}</td>
-    </tr>
-    {% endfor %}
-</table>
-{% else %}
-<p>Nenhum retorno cadastrado.</p>
-{% endif %}
+            <div>
+                <h3>Avaliações Físicas</h3>
+                <p>Acompanhe os registros e a evolução física do cliente.</p>
+            </div>
 
-<br>
+            <span class="contador-registros">
+                {{ avaliacoes|length }} registros
+            </span>
+        </div>
 
-<a href="{% url 'clientes' %}">Voltar para clientes</a>
+        {% if avaliacoes %}
+
+        <div class="tabela-container">
+            <table class="tabela-padrao">
+
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Peso</th>
+                        <th>Altura</th>
+                        <th>Cintura</th>
+                        <th>Quadril</th>
+                        <th>Observações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for avaliacao in avaliacoes %}
+                    <tr>
+                        <td>{{ avaliacao.data|date:"d/m/Y" }}</td>
+                        <td>{{ avaliacao.peso }} kg</td>
+                        <td>{{ avaliacao.altura }} m</td>
+                        <td>{{ avaliacao.cintura }}</td>
+                        <td>{{ avaliacao.quadril }}</td>
+                        <td class="observacoes">
+                            {{ avaliacao.observacoes|default:"—" }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="historico-vazio">
+            <span>📋</span>
+            <p>Nenhuma avaliação física cadastrada.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- DIETAS -->
+    <div class="conteudo-card historico-secao">
+
+        <div class="historico-titulo-secao">
+            <div class="historico-icone">🥗</div>
+
+            <div>
+                <h3>Dietas</h3>
+                <p>Consulte os planos alimentares cadastrados.</p>
+            </div>
+
+            <span class="contador-registros">
+                {{ dietas|length }} registros
+            </span>
+        </div>
+
+        {% if dietas %}
+
+        <div class="tabela-container">
+            <table class="tabela-padrao">
+
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Descrição</th>
+                        <th>Data de cadastro</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for dieta in dietas %}
+                    <tr>
+                        <td class="nome-cliente">{{ dieta.nome }}</td>
+                        <td class="observacoes">{{ dieta.descricao }}</td>
+                        <td>{{ dieta.data_cadastro|date:"d/m/Y" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="historico-vazio">
+            <span>🥗</span>
+            <p>Nenhuma dieta cadastrada.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- RETORNOS E CONSULTAS -->
+    <div class="conteudo-card historico-secao">
+
+        <div class="historico-titulo-secao">
+            <div class="historico-icone">🩺</div>
+
+            <div>
+                <h3>Retornos e Consultas</h3>
+                <p>Acompanhe a evolução e os registros das consultas.</p>
+            </div>
+
+            <span class="contador-registros">
+                {{ retornos|length }} registros
+            </span>
+        </div>
+
+        {% if retornos %}
+
+        <div class="tabela-container">
+            <table class="tabela-padrao">
+
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Evolução</th>
+                        <th>Ajustes</th>
+                        <th>Observações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for retorno in retornos %}
+                    <tr>
+                        <td>{{ retorno.data|date:"d/m/Y" }}</td>
+                        <td class="observacoes">{{ retorno.evolucao }}</td>
+                        <td class="observacoes">{{ retorno.ajustes }}</td>
+                        <td class="observacoes">{{ retorno.observacoes }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="historico-vazio">
+            <span>🩺</span>
+            <p>Nenhum retorno cadastrado.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="historico-final">
+        <a href="{% url 'clientes' %}" class="botao-cancelar">
+            ← Voltar para lista de clientes
+        </a>
+    </div>
+
+</div>
 
 {% endblock %}

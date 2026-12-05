@@ -1,31 +1,69 @@
 {% extends 'core/base.html' %}
 
+{% block titulo %}Relatórios | NutriLife{% endblock %}
+
 {% block conteudo %}
 
-<h2>Relatórios do NutriLife</h2>
+<div class="pagina-container">
 
-<p>Acompanhe os dados gerais cadastrados no sistema.</p>
-
-<div class="relatorios-container">
-
-    <div class="relatorio-card">
-        <h3>Total de Clientes</h3>
-        <p>{{ total_clientes }}</p>
+    <div class="pagina-topo">
+        <div>
+            <span class="pagina-subtitulo">VISÃO GERAL</span>
+            <h2>Relatórios</h2>
+            <p>Acompanhe os principais indicadores do NutriLife.</p>
+        </div>
     </div>
 
-    <div class="relatorio-card">
-        <h3>Total de Avaliações</h3>
-        <p>{{ total_avaliacoes }}</p>
+    <div class="relatorios-intro">
+        <div>
+            <h3>Resumo do sistema</h3>
+            <p>Confira a quantidade de registros cadastrados até o momento.</p>
+        </div>
+        <span class="relatorios-icone">📊</span>
     </div>
 
-    <div class="relatorio-card">
-        <h3>Total de Dietas</h3>
-        <p>{{ total_dietas }}</p>
-    </div>
+    <div class="relatorios-container">
 
-    <div class="relatorio-card">
-        <h3>Total de Retornos</h3>
-        <p>{{ total_retornos }}</p>
+        <div class="relatorio-card">
+            <div class="relatorio-card-topo">
+                <span class="relatorio-icone clientes-icone">👥</span>
+                <span class="relatorio-legenda">CADASTROS</span>
+            </div>
+            <h3>Total de Clientes</h3>
+            <p>{{ total_clientes }}</p>
+            <span class="relatorio-descricao">Clientes registrados</span>
+        </div>
+
+        <div class="relatorio-card">
+            <div class="relatorio-card-topo">
+                <span class="relatorio-icone avaliacoes-icone">📋</span>
+                <span class="relatorio-legenda">AVALIAÇÕES</span>
+            </div>
+            <h3>Total de Avaliações</h3>
+            <p>{{ total_avaliacoes }}</p>
+            <span class="relatorio-descricao">Avaliações físicas realizadas</span>
+        </div>
+
+        <div class="relatorio-card">
+            <div class="relatorio-card-topo">
+                <span class="relatorio-icone dietas-icone">🥗</span>
+                <span class="relatorio-legenda">PLANOS</span>
+            </div>
+            <h3>Total de Dietas</h3>
+            <p>{{ total_dietas }}</p>
+            <span class="relatorio-descricao">Dietas cadastradas</span>
+        </div>
+
+        <div class="relatorio-card">
+            <div class="relatorio-card-topo">
+                <span class="relatorio-icone retornos-icone">📅</span>
+                <span class="relatorio-legenda">CONSULTAS</span>
+            </div>
+            <h3>Total de Retornos</h3>
+            <p>{{ total_retornos }}</p>
+            <span class="relatorio-descricao">Retornos registrados</span>
+        </div>
+
     </div>
 
 </div>

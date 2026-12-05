@@ -3,36 +3,89 @@
 
 {% block conteudo %}
 
-    <h2>Bem-vindo ao NutriLife!</h2>
+<div class="painel-nutri">
 
-    <p>
-        Gerencie clientes, avaliações físicas,
-        dietas e acompanhamentos nutricionais
-        em um só lugar.
-    </p>
-
-    <section class="cartoes">
-
-        <div class="cartao">
-            <h3>Clientes</h3>
-            <p>Gerenciamento de clientes cadastrados.</p>
+    <!-- CABEÇALHO DA PÁGINA -->
+    <div class="topbar">
+        <div>
+            <h2>Painel do Nutricionista</h2>
+            <p>Acompanhe e gerencie as atividades do NutriLife.</p>
         </div>
 
-        <div class="cartao">
-            <h3>Avaliações</h3>
-            <p>Registro de avaliações físicas.</p>
+        <div class="user-badge">
+            🌿 Área administrativa
+        </div>
+    </div>
+
+    <!-- BOAS-VINDAS -->
+    <section class="welcome">
+        <h1>Olá, Nutricionista! 🌱</h1>
+        <p>
+            Seja bem-vindo(a) ao NutriLife.
+            Aqui você pode gerenciar seus clientes, registrar avaliações,
+            organizar dietas e acompanhar a evolução nutricional.
+        </p>
+    </section>
+
+    <!-- INDICADORES -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>👥</span>
+            <p>Gerenciamento</p>
+            <h2>Clientes</h2>
+            <small>Cadastre e acompanhe seus clientes.</small>
+            <a href="{% url 'clientes' %}">Acessar clientes →</a>
         </div>
 
-        <div class="cartao">
-            <h3>Dietas</h3>
-            <p>Organização de planos alimentares.</p>
+        <div class="stat-card">
+            <span>📋</span>
+            <p>Acompanhamento</p>
+            <h2>Avaliações</h2>
+            <small>Registre medidas e avaliações físicas.</small>
+            <a href="{% url 'avaliacoes' %}">Acessar avaliações →</a>
         </div>
 
-        <div class="cartao">
-            <h3>Retornos</h3>
-            <p>Acompanhamento da evolução dos clientes.</p>
+        <div class="stat-card">
+            <span>🥗</span>
+            <p>Planejamento</p>
+            <h2>Dietas</h2>
+            <small>Organize os planos alimentares.</small>
+            <a href="{% url 'dietas' %}">Acessar dietas →</a>
+        </div>
+
+        <div class="stat-card">
+            <span>🌱</span>
+            <p>Monitoramento</p>
+            <h2>Retornos</h2>
+            <small>Acompanhe a evolução dos clientes.</small>
+            <a href="{% url 'retornos' %}">Acessar retornos →</a>
         </div>
 
     </section>
+
+    <!-- RELATÓRIOS -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Relatórios 📊</h2>
+            <p>Consulte informações gerais do gerenciamento nutricional.</p>
+        </div>
+
+        <div class="card dashboard-relatorio">
+            <div>
+                <h3>Relatórios do NutriLife</h3>
+                <p>
+                    Visualize os dados e acompanhe os registros
+                    do seu sistema.
+                </p>
+            </div>
+
+            <a href="{% url 'relatorios' %}" class="botao-principal">
+                Ver relatórios →
+            </a>
+        </div>
+    </section>
+
+</div>
 
 {% endblock %}

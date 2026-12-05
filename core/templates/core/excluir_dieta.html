@@ -1,20 +1,52 @@
+
 {% extends 'core/base.html' %}
+
+{% block titulo %}
+    Excluir Dieta | NutriLife
+{% endblock %}
 
 {% block conteudo %}
 
-<h2>Excluir Dieta</h2>
+<div class="pagina-container">
 
-<p>
-    Tem certeza que deseja excluir a dieta
-    <strong>{{ dieta.nome }}</strong>
-    do cliente {{ dieta.cliente.nome }}?
-</p>
+    <div class="pagina-topo">
+        <div>
+            <span class="pagina-subtitulo">PLANEJAMENTO ALIMENTAR</span>
+            <h2>Excluir Dieta</h2>
+            <p>Confirme a exclusão do plano alimentar selecionado.</p>
+        </div>
+    </div>
 
-<form method="POST">
-    {% csrf_token %}
-    <button type="submit">Sim, excluir</button>
-</form>
+    <div class="confirmacao-card">
 
-<a href="{% url 'dietas' %}">Cancelar</a>
+        <div class="confirmacao-icone">⚠️</div>
+
+        <h3>Tem certeza que deseja excluir?</h3>
+
+        <p>
+            Você está prestes a excluir a dieta
+            <strong>{{ dieta.nome }}</strong>
+            do cliente <strong>{{ dieta.cliente.nome }}</strong>.
+        </p>
+
+        <p class="confirmacao-aviso">
+            Essa ação não poderá ser desfeita.
+        </p>
+
+        <form method="POST" class="confirmacao-acoes">
+            {% csrf_token %}
+
+            <a href="{% url 'dietas' %}" class="botao-cancelar">
+                Cancelar
+            </a>
+
+            <button type="submit" class="botao-excluir-confirmar">
+                Sim, excluir dieta
+            </button>
+        </form>
+
+    </div>
+
+</div>
 
 {% endblock %}

@@ -1,17 +1,77 @@
 {% extends 'core/base.html' %}
 
+{% block titulo %}
+    {% if edicao %}Editar Cliente{% else %}Cadastrar Cliente{% endif %} | NutriLife
+{% endblock %}
+
 {% block conteudo %}
 
-<h2>Cadastrar Cliente</h2>
+<div class="pagina-container">
 
-<form method="POST">
-    {% csrf_token %}
+    <div class="pagina-topo">
+        <div>
+            <span class="pagina-subtitulo">GESTÃO DE PACIENTES</span>
 
-    {{ form.as_p }}
+            <h2>
+                {% if edicao %}
+                    Editar Cliente
+                {% else %}
+                    Cadastrar Cliente
+                {% endif %}
+            </h2>
 
-    <button type="submit">Salvar Cliente</button>
-</form>
+            <p>
+                {% if edicao %}
+                    Atualize as informações do cliente cadastrado.
+                {% else %}
+                    Preencha as informações para cadastrar um novo cliente.
+                {% endif %}
+            </p>
+        </div>
+    </div>
 
-<a href="{% url 'clientes' %}">Voltar</a>
+    <div class="formulario-card">
+
+        <div class="formulario-cabecalho">
+            <div class="formulario-icone">👤</div>
+
+            <div>
+                <h3>
+                    {% if edicao %}
+                        Editar informações do cliente
+                    {% else %}
+                        Informações do cliente
+                    {% endif %}
+                </h3>
+
+                <p>Preencha todos os campos necessários.</p>
+            </div>
+        </div>
+
+        <form method="POST" class="formulario-padrao">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="formulario-acoes">
+
+                <a href="{% url 'clientes' %}" class="botao-cancelar">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="botao-principal">
+                    {% if edicao %}
+                        Salvar Alterações
+                    {% else %}
+                        Cadastrar Cliente
+                    {% endif %}
+                </button>
+
+            </div>
+        </form>
+
+    </div>
+
+</div>
 
 {% endblock %}
