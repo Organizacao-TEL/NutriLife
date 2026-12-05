@@ -1,12 +1,19 @@
-from django.db import models
-
 # Create your models here.
 
-
+from django.contrib.auth.models import User
 from django.db import models
 
 
+from django.contrib.auth.models import User
+
 class Cliente(models.Model):
+    usuario = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
+
     nome = models.CharField(max_length=100)
     idade = models.PositiveIntegerField()
     peso = models.FloatField()
@@ -15,7 +22,6 @@ class Cliente(models.Model):
 
     def __str__(self):
         return self.nome
-
 
 class Avaliacao(models.Model):
     cliente = models.ForeignKey(Cliente, on_delete=models.CASCADE)

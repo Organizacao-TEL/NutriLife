@@ -6,19 +6,20 @@ from .models import Cliente, Avaliacao, Dieta, Retorno
 from .forms import ClienteForm, AvaliacaoForm, DietaForm, RetornoForm
 
 
+
 def login_usuario(request):
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
 
-        usuario = authenticate(
-            request,
-            username=username,
-            password=password
-        )
+        usuario = authenticate(request, username=username, password=password)
 
         if usuario is not None:
             login(request, usuario)
+
+            if Cliente.objects.filter(usuario=usuario).exists():
+                return redirect('inicio_cliente')
+
             return redirect('inicio')
 
         return render(request, 'core/login.html', {
@@ -26,6 +27,7 @@ def login_usuario(request):
         })
 
     return render(request, 'core/login.html')
+
 
 
 def logout_usuario(request):
