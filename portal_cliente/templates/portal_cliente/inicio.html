@@ -1,25 +1,629 @@
-```html
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>NutriLife | Área do Cliente</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriLife | Portal do Cliente</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f7f3;
+            color: #293b32;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* MENU LATERAL */
+
+        .sidebar {
+            width: 250px;
+            background: #244b3b;
+            color: white;
+            padding: 32px 20px;
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            color: #b7d6b6;
+        }
+
+        .sidebar-subtitle {
+            font-size: 12px;
+            color: #c4d6cb;
+            margin-bottom: 40px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #b7cdbf;
+            margin-bottom: 15px;
+        }
+
+        .menu a {
+            display: block;
+            text-decoration: none;
+            color: #e1eee5;
+            padding: 13px 15px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #3c6953;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .logout {
+            display: block;
+            padding: 13px 15px;
+            background: #365e4a;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .logout:hover {
+            background: #47765d;
+        }
+
+        /* CONTEÚDO */
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 35px 45px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar p {
+            color: #829087;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .user-badge {
+            background: white;
+            padding: 10px 17px;
+            border-radius: 30px;
+            color: #315a45;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid #e6ebe4;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #315d48, #668d70);
+            padding: 35px;
+            border-radius: 18px;
+            color: white;
+            margin-bottom: 28px;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #e4eee5;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* INDICADORES */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e8ede6;
+            padding: 23px;
+            border-radius: 15px;
+        }
+
+        .stat-card span {
+            color: #819087;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            color: #315d48;
+            font-size: 30px;
+            margin-top: 10px;
+        }
+
+        /* SEÇÕES */
+
+        .section {
+            margin-bottom: 35px;
+            scroll-margin-top: 25px;
+        }
+
+        .section-header {
+            margin-bottom: 18px;
+        }
+
+        .section-header h2 {
+            font-size: 21px;
+            color: #315441;
+        }
+
+        .section-header p {
+            color: #87928a;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e8ede6;
+            border-radius: 15px;
+            padding: 24px;
+            margin-bottom: 15px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .profile-item span {
+            display: block;
+            color: #87928a;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .profile-item strong {
+            color: #315441;
+            font-size: 16px;
+        }
+
+        .item-title {
+            color: #315441;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .item-date {
+            color: #87928a;
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+
+        .item-description {
+            color: #68766d;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #e9f2e9;
+            color: #477354;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 20px;
+            color: #87928a;
+            background: white;
+            border: 1px dashed #cbd8ca;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #9aa59d;
+            font-size: 12px;
+            padding: 25px 0;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                width: calc(100% - 200px);
+                padding: 25px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 20px;
+            }
+
+            .sidebar-subtitle {
+                margin-bottom: 20px;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+
+            .menu a {
+                margin: 0;
+                font-size: 12px;
+                text-align: center;
+            }
+
+            .sidebar-bottom {
+                margin-top: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 12px;
+                flex-direction: column;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 22px;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Bem-vindo(a), {{ cliente.nome }}!</h1>
+<div class="layout">
 
-    <p>Esta é sua área pessoal no NutriLife.</p>
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
 
-    <h2>Seus dados</h2>
+        <div class="logo">Nutri<span>Life</span></div>
+        <p class="sidebar-subtitle">Sua saúde em equilíbrio</p>
 
-    <p><strong>Nome:</strong> {{ cliente.nome }}</p>
-    <p><strong>Idade:</strong> {{ cliente.idade }} anos</p>
-    <p><strong>Peso:</strong> {{ cliente.peso }} kg</p>
-    <p><strong>Altura:</strong> {{ cliente.altura }} m</p>
+        <p class="menu-title">Menu principal</p>
 
-    <a href="{% url 'logout' %}">Sair</a>
+        <nav class="menu">
+            <a href="#inicio" class="active">⌂ Início</a>
+            <a href="#perfil">♙ Meu perfil</a>
+            <a href="#dietas">♡ Minhas dietas</a>
+            <a href="#avaliacoes">▤ Avaliações</a>
+            <a href="#evolucao">↗ Minha evolução</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="logout">↪ Sair da conta</a>
+        </div>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main">
+
+        <header class="topbar" id="inicio">
+            <div>
+                <h2>Área do Cliente</h2>
+                <p>Acompanhe sua jornada de saúde e bem-estar.</p>
+            </div>
+
+            <div class="user-badge">
+                ♙ {{ cliente.nome }}
+            </div>
+        </header>
+
+        <!-- BOAS-VINDAS -->
+        <section class="welcome">
+            <h1>Olá, {{ cliente.nome }}! 🌿</h1>
+            <p>
+                Seja bem-vindo(a) ao seu espaço pessoal no NutriLife.
+                Aqui você pode acompanhar suas dietas, avaliações
+                e sua evolução nutricional.
+            </p>
+        </section>
+
+        <!-- INDICADORES -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>Dietas cadastradas</span>
+                <h2>{{ total_dietas }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Avaliações realizadas</span>
+                <h2>{{ total_avaliacoes }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Registros de retorno</span>
+                <h2>{{ total_retornos }}</h2>
+            </div>
+
+        </section>
+
+        <!-- PERFIL -->
+        <section class="section" id="perfil">
+
+            <div class="section-header">
+                <h2>Meu perfil</h2>
+                <p>Confira seus dados pessoais.</p>
+            </div>
+
+            <div class="card profile-grid">
+
+                <div class="profile-item">
+                    <span>Nome completo</span>
+                    <strong>{{ cliente.nome }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Idade</span>
+                    <strong>{{ cliente.idade }} anos</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Peso atual cadastrado</span>
+                    <strong>{{ cliente.peso|floatformat:1 }} kg</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Altura</span>
+                    <strong>{{ cliente.altura|floatformat:2 }} m</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Contato</span>
+                    <strong>{{ cliente.contato }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DIETAS -->
+        <section class="section" id="dietas">
+
+            <div class="section-header">
+                <h2>Minhas dietas 🥗</h2>
+                <p>Planos alimentares disponibilizados pelo nutricionista.</p>
+            </div>
+
+            {% for dieta in dietas %}
+
+                <div class="card">
+                    <span class="tag">Plano alimentar</span>
+
+                    <h3 class="item-title">{{ dieta.nome }}</h3>
+
+                    <p class="item-date">
+                        Cadastrada em: {{ dieta.data_cadastro|date:"d/m/Y" }}
+                    </p>
+
+                    <p class="item-description">
+                        {{ dieta.descricao }}
+                    </p>
+                </div>
+
+            {% empty %}
+
+                <div class="empty">
+                    Você ainda não possui dietas cadastradas.
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- AVALIAÇÕES -->
+        <section class="section" id="avaliacoes">
+
+            <div class="section-header">
+                <h2>Minhas avaliações 📋</h2>
+                <p>Acompanhe os registros das suas avaliações físicas.</p>
+            </div>
+
+            {% for avaliacao in avaliacoes %}
+
+                <div class="card">
+
+                    <h3 class="item-title">Avaliação física</h3>
+
+                    <p class="item-date">
+                        Data: {{ avaliacao.data|date:"d/m/Y" }}
+                    </p>
+
+                    <div class="profile-grid">
+
+                        <div class="profile-item">
+                            <span>Peso</span>
+                            <strong>{{ avaliacao.peso|floatformat:2 }} kg</strong>
+                        </div>
+
+                        <div class="profile-item">
+                            <span>Altura</span>
+                            <strong>{{ avaliacao.altura|floatformat:2 }} m</strong>
+                        </div>
+
+                        {% if avaliacao.cintura %}
+                        <div class="profile-item">
+                            <span>Cintura</span>
+                            <strong>{{ avaliacao.cintura }} cm</strong>
+                        </div>
+                        {% endif %}
+
+                        {% if avaliacao.quadril %}
+                        <div class="profile-item">
+                            <span>Quadril</span>
+                            <strong>{{ avaliacao.quadril }} cm</strong>
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+                    {% if avaliacao.observacoes %}
+                        <br>
+                        <p class="item-description">
+                            <strong>Observações:</strong>
+                            {{ avaliacao.observacoes }}
+                        </p>
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty">
+                    Você ainda não possui avaliações cadastradas.
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- EVOLUÇÃO E RETORNOS -->
+        <section class="section" id="evolucao">
+
+            <div class="section-header">
+                <h2>Minha evolução 🌱</h2>
+                <p>Acompanhe seus registros e orientações do nutricionista.</p>
+            </div>
+
+            {% for retorno in retornos %}
+
+                <div class="card">
+
+                    <span class="tag">Acompanhamento nutricional</span>
+
+                    <h3 class="item-title">Registro de retorno</h3>
+
+                    <p class="item-date">
+                        Data: {{ retorno.data|date:"d/m/Y" }}
+                    </p>
+
+                    <p class="item-description">
+                        <strong>Evolução:</strong><br>
+                        {{ retorno.evolucao }}
+                    </p>
+
+                    {% if retorno.ajustes %}
+                        <br>
+                        <p class="item-description">
+                            <strong>Ajustes:</strong><br>
+                            {{ retorno.ajustes }}
+                        </p>
+                    {% endif %}
+
+                    {% if retorno.observacoes %}
+                        <br>
+                        <p class="item-description">
+                            <strong>Observações:</strong><br>
+                            {{ retorno.observacoes }}
+                        </p>
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty">
+                    Você ainda não possui registros de retorno.
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <footer class="footer">
+            NutriLife © 2026 — Cuidar da saúde é investir em você.
+        </footer>
+
+    </main>
+
+</div>
 
 </body>
 </html>
-```

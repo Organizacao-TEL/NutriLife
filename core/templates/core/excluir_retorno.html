@@ -1,21 +1,53 @@
+
 {% extends 'core/base.html' %}
+
+{% block titulo %}
+    Excluir Retorno | NutriLife
+{% endblock %}
 
 {% block conteudo %}
 
-<h2>Excluir Retorno</h2>
+<div class="pagina-container">
 
-<p>
-    Tem certeza que deseja excluir o retorno do cliente
-    <strong>{{ retorno.cliente.nome }}</strong>,
-    registrado em {{ retorno.data }}?
-</p>
+    <div class="pagina-topo">
+        <div>
+            <span class="pagina-subtitulo">ACOMPANHAMENTO DO CLIENTE</span>
+            <h2>Excluir Retorno</h2>
+            <p>Confirme a exclusão do registro de consulta selecionado.</p>
+        </div>
+    </div>
 
-<form method="POST">
-    {% csrf_token %}
+    <div class="confirmacao-card">
 
-    <button type="submit">Sim, excluir</button>
-</form>
+        <div class="confirmacao-icone">⚠️</div>
 
-<a href="{% url 'retornos' %}">Cancelar</a>
+        <h3>Tem certeza que deseja excluir?</h3>
+
+        <p>
+            Você está prestes a excluir o retorno do cliente
+            <strong>{{ retorno.cliente.nome }}</strong>,
+            registrado em
+            <strong>{{ retorno.data|date:"d/m/Y" }}</strong>.
+        </p>
+
+        <p class="confirmacao-aviso">
+            Essa ação não poderá ser desfeita.
+        </p>
+
+        <form method="POST" class="confirmacao-acoes">
+            {% csrf_token %}
+
+            <a href="{% url 'retornos' %}" class="botao-cancelar">
+                Cancelar
+            </a>
+
+            <button type="submit" class="botao-excluir-confirmar">
+                Sim, excluir retorno
+            </button>
+        </form>
+
+    </div>
+
+</div>
 
 {% endblock %}

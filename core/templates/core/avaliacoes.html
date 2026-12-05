@@ -1,65 +1,104 @@
 {% extends 'core/base.html' %}
 
+{% block titulo %}Avaliações Físicas | NutriLife{% endblock %}
+
 {% block conteudo %}
 
-<h2>Avaliações Físicas</h2>
+<div class="pagina-container">
 
-<p>Cadastre e consulte as avaliações físicas dos clientes.</p>
+    <div class="pagina-topo">
+        <div>
+            <span class="pagina-subtitulo">ACOMPANHAMENTO</span>
+            <h2>Avaliações físicas</h2>
+            <p>Cadastre e acompanhe as medidas e a evolução física dos seus clientes.</p>
+        </div>
 
-<br>
+        <a href="{% url 'cadastrar_avaliacao' %}" class="botao-principal">
+            + Cadastrar avaliação
+        </a>
+    </div>
 
-<a href="{% url 'cadastrar_avaliacao' %}">
-    <button type="button">Cadastrar Avaliação</button>
-</a>
+    <div class="conteudo-card">
 
-<br><br>
+        <div class="card-cabecalho">
+            <div>
+                <h3>Avaliações cadastradas</h3>
+                <p>Histórico de avaliações dos seus clientes</p>
+            </div>
 
-<h3>Avaliações cadastradas</h3>
+            <span class="contador-registros">
+                {{ avaliacoes|length }} registro(s)
+            </span>
+        </div>
 
-{% if avaliacoes %}
+        {% if avaliacoes %}
 
-    <table border="1" cellpadding="10">
-        <tr>
-            <th>Cliente</th>
-            <th>Data</th>
-            <th>Peso</th>
-            <th>Altura</th>
-            <th>Cintura</th>
-            <th>Quadril</th>
-            <th>Observações</th>
-            <th>Ações</th>
-        </tr>
+        <div class="tabela-container">
+            <table class="tabela-padrao">
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Data</th>
+                        <th>Peso</th>
+                        <th>Altura</th>
+                        <th>Cintura</th>
+                        <th>Quadril</th>
+                        <th>Observações</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
 
-        {% for avaliacao in avaliacoes %}
-        <tr>
-            <td>{{ avaliacao.cliente.nome }}</td>
-            <td>{{ avaliacao.data }}</td>
-            <td>{{ avaliacao.peso }}</td>
-            <td>{{ avaliacao.altura }}</td>
-            <td>{{ avaliacao.cintura }}</td>
-            <td>{{ avaliacao.quadril }}</td>
-            <td>{{ avaliacao.observacoes }}</td>
+                <tbody>
+                    {% for avaliacao in avaliacoes %}
+                    <tr>
+                        <td class="nome-cliente">
+                            {{ avaliacao.cliente.nome }}
+                        </td>
 
-            <td>
-                <a href="{% url 'editar_avaliacao' avaliacao.id %}">
-                    Editar
-                </a>
+                        <td>{{ avaliacao.data|date:"d/m/Y" }}</td>
+                        <td>{{ avaliacao.peso }}</td>
+                        <td>{{ avaliacao.altura }}</td>
+                        <td>{{ avaliacao.cintura }}</td>
+                        <td>{{ avaliacao.quadril }}</td>
 
-                |
+                        <td class="observacoes">
+                            {{ avaliacao.observacoes|default:"—" }}
+                        </td>
 
-                <a href="{% url 'excluir_avaliacao' avaliacao.id %}">
-                    Excluir
-                </a>
-            </td>
-        </tr>
-        {% endfor %}
+                        <td>
+                            <div class="acoes-tabela">
+                                <a href="{% url 'editar_avaliacao' avaliacao.id %}"
+                                   class="acao-editar">
+                                    Editar
+                                </a>
 
-    </table>
+                                <a href="{% url 'excluir_avaliacao' avaliacao.id %}"
+                                   class="acao-excluir">
+                                    Excluir
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
-{% else %}
+        {% else %}
 
-    <p>Nenhuma avaliação cadastrada ainda.</p>
+        <div class="estado-vazio">
+            <div class="estado-vazio-icone">📋</div>
+            <h3>Nenhuma avaliação cadastrada</h3>
+            <p>Quando você cadastrar uma avaliação, ela aparecerá aqui.</p>
+            <a href="{% url 'cadastrar_avaliacao' %}" class="botao-principal">
+                Cadastrar primeira avaliação
+            </a>
+        </div>
 
-{% endif %}
+        {% endif %}
+
+    </div>
+
+</div>
 
 {% endblock %}

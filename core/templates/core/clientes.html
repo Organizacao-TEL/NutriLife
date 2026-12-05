@@ -1,68 +1,121 @@
 {% extends 'core/base.html' %}
 
+{% block titulo %}Clientes | NutriLife{% endblock %}
+
 {% block conteudo %}
 
-<h2>Clientes</h2>
+<div class="pagina-container">
 
-<p>Cadastre, consulte e gerencie os clientes do NutriLife.</p>
+    <div class="pagina-topo">
+        <div>
+            <span class="pagina-subtitulo">GESTÃO DE PACIENTES</span>
+            <h2>Clientes</h2>
+            <p>Cadastre, consulte e acompanhe os clientes do NutriLife.</p>
+        </div>
 
-<br>
+        <a href="{% url 'cadastrar_cliente' %}" class="botao-principal">
+            + Cadastrar cliente
+        </a>
+    </div>
 
-<a href="{% url 'cadastrar_cliente' %}">
-    <button type="button">Cadastrar Cliente</button>
-</a>
+    <div class="conteudo-card">
 
-<br><br>
+        <div class="card-cabecalho">
+            <div>
+                <h3>Clientes cadastrados</h3>
+                <p>Consulte e gerencie os clientes registrados no sistema</p>
+            </div>
 
-<h3>Clientes cadastrados</h3>
+            <span class="contador-registros">
+                {{ clientes|length }} cliente(s)
+            </span>
+        </div>
 
-<form method="GET">
-    <input
-        type="text"
-        name="busca"
-        placeholder="Digite o nome do cliente"
-    >
-    <button type="submit">Pesquisar</button>
-</form>
+        <form method="GET" class="form-pesquisa">
+            <input
+                type="text"
+                name="busca"
+                placeholder="Digite o nome do cliente..."
+                value="{{ request.GET.busca }}"
+            >
 
-<br>
+            <button type="submit" class="botao-pesquisar">
+                Pesquisar
+            </button>
+        </form>
 
-{% if clientes %}
+        {% if clientes %}
 
-<table border="1" cellpadding="10">
-    <tr>
-        <th>Nome</th>
-        <th>Idade</th>
-        <th>Peso</th>
-        <th>Altura</th>
-        <th>Contato</th>
-        <th>Ações</th>
-    </tr>
+        <div class="tabela-container">
+            <table class="tabela-padrao">
 
-    {% for cliente in clientes %}
-    <tr>
-        <td>{{ cliente.nome }}</td>
-        <td>{{ cliente.idade }}</td>
-        <td>{{ cliente.peso }}</td>
-        <td>{{ cliente.altura }}</td>
-        <td>{{ cliente.contato }}</td>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Idade</th>
+                        <th>Peso</th>
+                        <th>Altura</th>
+                        <th>Contato</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
 
-        <td>
-            <a href="{% url 'editar_cliente' cliente.id %}">Editar</a>
-            |
-            <a href="{% url 'excluir_cliente' cliente.id %}">Excluir</a>
-            |
-            <a href="{% url 'historico_cliente' cliente.id %}">Histórico</a>
-        </td>
-    </tr>
-    {% endfor %}
+                <tbody>
+                    {% for cliente in clientes %}
+                    <tr>
+                        <td class="nome-cliente">
+                            {{ cliente.nome }}
+                        </td>
 
-</table>
+                        <td>{{ cliente.idade }}</td>
+                        <td>{{ cliente.peso }}</td>
+                        <td>{{ cliente.altura }}</td>
+                        <td>{{ cliente.contato }}</td>
 
-{% else %}
+                        <td>
+                            <div class="acoes-tabela">
+                                <a href="{% url 'editar_cliente' cliente.id %}"
+                                   class="acao-editar">
+                                    Editar
+                                </a>
 
-<p>Nenhum cliente cadastrado ainda.</p>
+                                <a href="{% url 'historico_cliente' cliente.id %}"
+                                   class="acao-historico">
+                                    Histórico
+                                </a>
 
-{% endif %}
+                                <a href="{% url 'excluir_cliente' cliente.id %}"
+                                   class="acao-excluir">
+                                    Excluir
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="estado-vazio">
+            <div class="estado-vazio-icone">👥</div>
+            <h3>Nenhum cliente encontrado</h3>
+            <p>
+                Não encontramos clientes cadastrados com essas informações.
+                Você pode tentar outra pesquisa ou cadastrar um novo cliente.
+            </p>
+
+            <a href="{% url 'cadastrar_cliente' %}" class="botao-principal">
+                Cadastrar cliente
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
 
 {% endblock %}

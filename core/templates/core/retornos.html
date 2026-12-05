@@ -1,54 +1,109 @@
 {% extends 'core/base.html' %}
 
+{% block titulo %}Retornos | NutriLife{% endblock %}
+
 {% block conteudo %}
 
-<h2>Retornos e Consultas</h2>
+<div class="pagina-container">
 
-<p>Registre e acompanhe a evolução dos clientes.</p>
+    <div class="pagina-topo">
+        <div>
+            <span class="pagina-subtitulo">ACOMPANHAMENTO NUTRICIONAL</span>
+            <h2>Retornos e Consultas</h2>
+            <p>Registre consultas e acompanhe a evolução dos seus clientes.</p>
+        </div>
 
-<br>
+        <a href="{% url 'cadastrar_retorno' %}" class="botao-principal">
+            + Cadastrar retorno
+        </a>
+    </div>
 
-<a href="{% url 'cadastrar_retorno' %}">
-    <button type="button">Cadastrar Retorno</button>
-</a>
+    <div class="conteudo-card">
 
-<br><br>
+        <div class="card-cabecalho">
+            <div>
+                <h3>Retornos cadastrados</h3>
+                <p>Histórico de consultas e acompanhamentos nutricionais</p>
+            </div>
 
-<h3>Retornos cadastrados</h3>
+            <span class="contador-registros">
+                {{ retornos|length }} retorno(s)
+            </span>
+        </div>
 
-{% if retornos %}
+        {% if retornos %}
 
-<table border="1" cellpadding="10">
-    <tr>
-        <th>Cliente</th>
-        <th>Data</th>
-        <th>Evolução</th>
-        <th>Ajustes</th>
-        <th>Observações</th>
-        <th>Ações</th>
-    </tr>
+        <div class="tabela-container">
+            <table class="tabela-padrao">
 
-    {% for retorno in retornos %}
-    <tr>
-        <td>{{ retorno.cliente.nome }}</td>
-        <td>{{ retorno.data }}</td>
-        <td>{{ retorno.evolucao }}</td>
-        <td>{{ retorno.ajustes }}</td>
-        <td>{{ retorno.observacoes }}</td>
-        <td>
-            <a href="{% url 'editar_retorno' retorno.id %}">Editar</a>
-            |
-            <a href="{% url 'excluir_retorno' retorno.id %}">Excluir</a>
-        </td>
-    </tr>
-    {% endfor %}
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Data</th>
+                        <th>Evolução</th>
+                        <th>Ajustes</th>
+                        <th>Observações</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
 
-</table>
+                <tbody>
+                    {% for retorno in retornos %}
+                    <tr>
+                        <td class="nome-cliente">
+                            {{ retorno.cliente.nome }}
+                        </td>
 
-{% else %}
+                        <td>{{ retorno.data|date:"d/m/Y" }}</td>
 
-<p>Nenhum retorno cadastrado ainda.</p>
+                        <td class="texto-retorno">
+                            {{ retorno.evolucao|default:"—" }}
+                        </td>
 
-{% endif %}
+                        <td class="texto-retorno">
+                            {{ retorno.ajustes|default:"—" }}
+                        </td>
+
+                        <td class="observacoes">
+                            {{ retorno.observacoes|default:"—" }}
+                        </td>
+
+                        <td>
+                            <div class="acoes-tabela">
+                                <a href="{% url 'editar_retorno' retorno.id %}"
+                                   class="acao-editar">
+                                    Editar
+                                </a>
+
+                                <a href="{% url 'excluir_retorno' retorno.id %}"
+                                   class="acao-excluir">
+                                    Excluir
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="estado-vazio">
+            <div class="estado-vazio-icone">📅</div>
+            <h3>Nenhum retorno cadastrado</h3>
+            <p>Os retornos e consultas dos seus clientes aparecerão aqui.</p>
+
+            <a href="{% url 'cadastrar_retorno' %}" class="botao-principal">
+                Cadastrar primeiro retorno
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
 
 {% endblock %}

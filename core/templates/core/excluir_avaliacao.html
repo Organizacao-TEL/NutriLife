@@ -1,65 +1,51 @@
+
 {% extends 'core/base.html' %}
+
+{% block titulo %}
+    Excluir Avaliação | NutriLife
+{% endblock %}
 
 {% block conteudo %}
 
-<h2>Avaliações Físicas</h2>
+<div class="pagina-container">
 
-<p>Cadastre e consulte as avaliações físicas dos clientes.</p>
+    <div class="pagina-topo">
+        <div>
+            <span class="pagina-subtitulo">ACOMPANHAMENTO DE SAÚDE</span>
+            <h2>Excluir Avaliação Física</h2>
+            <p>Confirme a exclusão do registro selecionado.</p>
+        </div>
+    </div>
 
-<br>
+    <div class="confirmacao-card">
 
-<a href="{% url 'cadastrar_avaliacao' %}">
-    <button type="button">Cadastrar Avaliação</button>
-</a>
+        <div class="confirmacao-icone">⚠️</div>
 
-<br><br>
+        <h3>Tem certeza que deseja excluir?</h3>
 
-<h3>Avaliações cadastradas</h3>
+        <p>
+            Você está prestes a excluir a avaliação física do cliente
+            <strong>{{ avaliacao.cliente.nome }}</strong>.
+        </p>
 
-{% if avaliacoes %}
+        <p class="confirmacao-aviso">
+            Essa ação não poderá ser desfeita.
+        </p>
 
-    <table border="1" cellpadding="10">
-        <tr>
-            <th>Cliente</th>
-            <th>Data</th>
-            <th>Peso</th>
-            <th>Altura</th>
-            <th>Cintura</th>
-            <th>Quadril</th>
-            <th>Observações</th>
-            <th>Ações</th>
-        </tr>
+        <form method="POST" class="confirmacao-acoes">
+            {% csrf_token %}
 
-        {% for avaliacao in avaliacoes %}
-        <tr>
-            <td>{{ avaliacao.cliente.nome }}</td>
-            <td>{{ avaliacao.data }}</td>
-            <td>{{ avaliacao.peso }}</td>
-            <td>{{ avaliacao.altura }}</td>
-            <td>{{ avaliacao.cintura }}</td>
-            <td>{{ avaliacao.quadril }}</td>
-            <td>{{ avaliacao.observacoes }}</td>
+            <a href="{% url 'avaliacoes' %}" class="botao-cancelar">
+                Cancelar
+            </a>
 
-            <td>
-                <a href="{% url 'editar_avaliacao' avaliacao.id %}">
-                    Editar
-                </a>
+            <button type="submit" class="botao-excluir-confirmar">
+                Sim, excluir avaliação
+            </button>
+        </form>
 
-                |
+    </div>
 
-                <a href="{% url 'excluir_avaliacao' avaliacao.id %}">
-                    Excluir
-                </a>
-            </td>
-        </tr>
-        {% endfor %}
-
-    </table>
-
-{% else %}
-
-    <p>Nenhuma avaliação cadastrada ainda.</p>
-
-{% endif %}
+</div>
 
 {% endblock %}

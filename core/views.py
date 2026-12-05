@@ -5,6 +5,14 @@ from django.contrib.auth.decorators import login_required
 from .models import Cliente, Avaliacao, Dieta, Retorno
 from .forms import ClienteForm, AvaliacaoForm, DietaForm, RetornoForm
 
+from django.contrib.auth.decorators import user_passes_test
+
+
+def apenas_nutricionista(view_func):
+    def verificar_usuario(user):
+        return user.is_authenticated and not Cliente.objects.filter(usuario=user).exists()
+
+    return user_passes_test(verificar_usuario, login_url='login')(view_func)
 
 
 def login_usuario(request):
@@ -34,13 +42,11 @@ def logout_usuario(request):
     logout(request)
     return redirect('login')
 
-
-@login_required(login_url='login')
+@apenas_nutricionista
 def inicio(request):
     return render(request, 'core/inicio.html')
 
-
-@login_required(login_url='login')
+@apenas_nutricionista
 def clientes(request):
     busca = request.GET.get('busca')
 
@@ -54,7 +60,7 @@ def clientes(request):
     })
 
 
-@login_required(login_url='login')
+@apenas_nutricionista
 def cadastrar_cliente(request):
     if request.method == 'POST':
         form = ClienteForm(request.POST)
@@ -65,10 +71,13 @@ def cadastrar_cliente(request):
     else:
         form = ClienteForm()
 
-    return render(request, 'core/form_cliente.html', {'form': form})
+    return render(request, 'core/form_cliente.html', {
+        'form': form,
+        'edicao': False
+    })
 
 
-@login_required(login_url='login')
+@apenas_nutricionista
 def editar_cliente(request, id):
     cliente = Cliente.objects.get(id=id)
 
@@ -81,10 +90,12 @@ def editar_cliente(request, id):
     else:
         form = ClienteForm(instance=cliente)
 
-    return render(request, 'core/form_cliente.html', {'form': form})
+    return render(request, 'core/form_cliente.html', {
+        'form': form,
+        'edicao': True
+    })
 
-
-@login_required(login_url='login')
+@apenas_nutricionista
 def excluir_cliente(request, id):
     cliente = Cliente.objects.get(id=id)
 
@@ -94,8 +105,7 @@ def excluir_cliente(request, id):
 
     return render(request, 'core/excluir_cliente.html', {'cliente': cliente})
 
-
-@login_required(login_url='login')
+@apenas_nutricionista
 def avaliacoes(request):
     lista_avaliacoes = Avaliacao.objects.all()
 
@@ -104,7 +114,7 @@ def avaliacoes(request):
     })
 
 
-@login_required(login_url='login')
+@apenas_nutricionista
 def cadastrar_avaliacao(request):
     if request.method == 'POST':
         form = AvaliacaoForm(request.POST)
@@ -115,10 +125,13 @@ def cadastrar_avaliacao(request):
     else:
         form = AvaliacaoForm()
 
-    return render(request, 'core/form_avaliacao.html', {'form': form})
+    return render(request, 'core/form_avaliacao.html', {
+        'form': form,
+        'edicao': False
+    })
 
 
-@login_required(login_url='login')
+@apenas_nutricionista
 def editar_avaliacao(request, id):
     avaliacao = Avaliacao.objects.get(id=id)
 
@@ -131,10 +144,11 @@ def editar_avaliacao(request, id):
     else:
         form = AvaliacaoForm(instance=avaliacao)
 
-    return render(request, 'core/form_avaliacao.html', {'form': form})
-
-
-@login_required(login_url='login')
+    return render(request, 'core/form_avaliacao.html', {
+        'form': form,
+        'edicao': True
+    })
+@apenas_nutricionista
 def excluir_avaliacao(request, id):
     avaliacao = Avaliacao.objects.get(id=id)
 
@@ -146,8 +160,7 @@ def excluir_avaliacao(request, id):
         'avaliacao': avaliacao
     })
 
-
-@login_required(login_url='login')
+@apenas_nutricionista
 def dietas(request):
     lista_dietas = Dieta.objects.all()
 
@@ -156,7 +169,7 @@ def dietas(request):
     })
 
 
-@login_required(login_url='login')
+@apenas_nutricionista
 def cadastrar_dieta(request):
     if request.method == 'POST':
         form = DietaForm(request.POST)
@@ -167,10 +180,13 @@ def cadastrar_dieta(request):
     else:
         form = DietaForm()
 
-    return render(request, 'core/form_dieta.html', {'form': form})
+    return render(request, 'core/form_dieta.html', {
+        'form': form,
+        'edicao': False
+    })
 
 
-@login_required(login_url='login')
+@apenas_nutricionista
 def editar_dieta(request, id):
     dieta = Dieta.objects.get(id=id)
 
@@ -183,10 +199,12 @@ def editar_dieta(request, id):
     else:
         form = DietaForm(instance=dieta)
 
-    return render(request, 'core/form_dieta.html', {'form': form})
+    return render(request, 'core/form_dieta.html', {
+        'form': form,
+        'edicao': True
+    })
 
-
-@login_required(login_url='login')
+@apenas_nutricionista
 def excluir_dieta(request, id):
     dieta = Dieta.objects.get(id=id)
 
@@ -196,8 +214,7 @@ def excluir_dieta(request, id):
 
     return render(request, 'core/excluir_dieta.html', {'dieta': dieta})
 
-
-@login_required(login_url='login')
+@apenas_nutricionista
 def retornos(request):
     lista_retornos = Retorno.objects.all()
 
@@ -206,7 +223,7 @@ def retornos(request):
     })
 
 
-@login_required(login_url='login')
+@apenas_nutricionista
 def cadastrar_retorno(request):
     if request.method == 'POST':
         form = RetornoForm(request.POST)
@@ -217,10 +234,13 @@ def cadastrar_retorno(request):
     else:
         form = RetornoForm()
 
-    return render(request, 'core/form_retorno.html', {'form': form})
+    return render(request, 'core/form_retorno.html', {
+        'form': form,
+        'edicao': False
+    })
 
 
-@login_required(login_url='login')
+@apenas_nutricionista
 def editar_retorno(request, id):
     retorno = Retorno.objects.get(id=id)
 
@@ -233,10 +253,12 @@ def editar_retorno(request, id):
     else:
         form = RetornoForm(instance=retorno)
 
-    return render(request, 'core/form_retorno.html', {'form': form})
+    return render(request, 'core/form_retorno.html', {
+        'form': form,
+        'edicao': True
+    })
 
-
-@login_required(login_url='login')
+@apenas_nutricionista
 def excluir_retorno(request, id):
     retorno = Retorno.objects.get(id=id)
 
@@ -248,8 +270,7 @@ def excluir_retorno(request, id):
         'retorno': retorno
     })
 
-
-@login_required(login_url='login')
+@apenas_nutricionista
 def historico_cliente(request, id):
     cliente = Cliente.objects.get(id=id)
 
@@ -264,7 +285,7 @@ def historico_cliente(request, id):
         'retornos': retornos
     })
 
-@login_required(login_url='login')
+@apenas_nutricionista
 def relatorios(request):
     total_clientes = Cliente.objects.count()
     total_avaliacoes = Avaliacao.objects.count()

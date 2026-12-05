@@ -1,29 +1,69 @@
+
 {% extends 'core/base.html' %}
+
+{% block titulo %}
+    Login | NutriLife
+{% endblock %}
 
 {% block conteudo %}
 
-<h2>Login - NutriLife</h2>
+<div class="login-container">
 
-<p>Entre com seu usuário e senha para acessar o sistema.</p>
+    <div class="login-card">
 
-{% if erro %}
-    <p style="color: red;">{{ erro }}</p>
-{% endif %}
+        <div class="login-logo">
+            <h1>Nutri<span>Life</span></h1>
+            <p>Sua saúde em equilíbrio</p>
+        </div>
 
-<form method="POST">
-    {% csrf_token %}
+        <div class="login-cabecalho">
+            <h2>Bem-vindo de volta!</h2>
+            <p>Entre com seus dados para acessar o sistema.</p>
+        </div>
 
-    <p>
-        <label>Usuário:</label>
-        <input type="text" name="username" required>
-    </p>
+        {% if erro %}
+            <div class="login-erro">
+                {{ erro }}
+            </div>
+        {% endif %}
 
-    <p>
-        <label>Senha:</label>
-        <input type="password" name="password" required>
-    </p>
+        <form method="POST" class="login-formulario">
+            {% csrf_token %}
 
-    <button type="submit">Entrar</button>
-</form>
+            <div class="login-campo">
+                <label for="username">Usuário</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Digite seu usuário"
+                    required
+                >
+            </div>
+
+            <div class="login-campo">
+                <label for="password">Senha</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Digite sua senha"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-botao">
+                Entrar no sistema
+            </button>
+
+        </form>
+
+        <div class="login-rodape">
+            <p>NutriLife · Cuidando da sua saúde</p>
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

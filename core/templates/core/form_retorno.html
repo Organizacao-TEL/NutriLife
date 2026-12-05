@@ -1,17 +1,78 @@
+
 {% extends 'core/base.html' %}
+
+{% block titulo %}
+    {% if edicao %}Editar Retorno{% else %}Cadastrar Retorno{% endif %} | NutriLife
+{% endblock %}
 
 {% block conteudo %}
 
-<h2>Cadastrar Retorno ou Consulta</h2>
+<div class="pagina-container">
 
-<form method="POST">
-    {% csrf_token %}
+    <div class="pagina-topo">
+        <div>
+            <span class="pagina-subtitulo">ACOMPANHAMENTO DO CLIENTE</span>
 
-    {{ form.as_p }}
+            <h2>
+                {% if edicao %}
+                    Editar Retorno ou Consulta
+                {% else %}
+                    Cadastrar Retorno ou Consulta
+                {% endif %}
+            </h2>
 
-    <button type="submit">Salvar Retorno</button>
-</form>
+            <p>
+                {% if edicao %}
+                    Atualize as informações do acompanhamento do cliente.
+                {% else %}
+                    Registre a evolução e os ajustes realizados durante a consulta.
+                {% endif %}
+            </p>
+        </div>
+    </div>
 
-<a href="{% url 'retornos' %}">Voltar</a>
+    <div class="formulario-card">
+
+        <div class="formulario-cabecalho">
+            <div class="formulario-icone">🩺</div>
+
+            <div>
+                <h3>
+                    {% if edicao %}
+                        Editar informações do retorno
+                    {% else %}
+                        Informações do retorno
+                    {% endif %}
+                </h3>
+
+                <p>Preencha os campos necessários para registrar a consulta.</p>
+            </div>
+        </div>
+
+        <form method="POST" class="formulario-padrao">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="formulario-acoes">
+
+                <a href="{% url 'retornos' %}" class="botao-cancelar">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="botao-principal">
+                    {% if edicao %}
+                        Salvar Alterações
+                    {% else %}
+                        Salvar Retorno
+                    {% endif %}
+                </button>
+
+            </div>
+        </form>
+
+    </div>
+
+</div>
 
 {% endblock %}
